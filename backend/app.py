@@ -1,9 +1,8 @@
 
 from flask import Flask, jsonify, render_template
 from flask_cors import CORS
-from database import get_sales
+from .database import get_sales
 from collections import defaultdict
-from datetime import datetime
 
 app = Flask(
     __name__,
@@ -15,7 +14,7 @@ CORS(app)
 
 
 # ==========================================
-# HELPER FUNCTION
+# HELPER FUNCTIONS
 # ==========================================
 
 def load_sales():
