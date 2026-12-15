@@ -1,0 +1,223 @@
+
+{% extends "base.html" %}
+
+{% block title %}Data Explorer | Shoplytics{% endblock %}
+
+{% block page_heading %}Data Explorer{% endblock %}
+
+{% block content %}
+
+<!-- INTRO -->
+<section class="page-intro">
+    <div>
+        <span class="section-tag">DATA MANAGEMENT</span>
+        <h2>Explore Your Sales Dataset</h2>
+        <p>Access, search and analyse the sales records stored in your database.</p>
+    </div>
+
+    <div class="intro-icon">
+        <i data-lucide="database"></i>
+    </div>
+</section>
+
+
+<!-- DATA SUMMARY -->
+<section class="kpi-grid">
+
+    <div class="kpi-card">
+        <div class="kpi-top">
+            <span>Total Records</span>
+            <div class="kpi-icon blue">
+                <i data-lucide="database"></i>
+            </div>
+        </div>
+        <h2 id="dataTotalRecords">Loading...</h2>
+        <p class="kpi-caption">Records available in database</p>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-top">
+            <span>Total Columns</span>
+            <div class="kpi-icon purple">
+                <i data-lucide="columns-3"></i>
+            </div>
+        </div>
+        <h2>12</h2>
+        <p class="kpi-caption">Sales dataset attributes</p>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-top">
+            <span>Database Status</span>
+            <div class="kpi-icon green">
+                <i data-lucide="database-zap"></i>
+            </div>
+        </div>
+        <h2 id="dataStatus">Checking...</h2>
+        <p class="kpi-caption">Supabase connection</p>
+    </div>
+
+</section>
+
+
+<!-- DATASET INFORMATION -->
+<section class="panel dataset-info">
+
+    <div class="panel-header">
+        <div>
+            <h3>Dataset Information</h3>
+            <p>Overview of the data used in this project</p>
+        </div>
+
+        <span class="panel-icon">
+            <i data-lucide="file-spreadsheet"></i>
+        </span>
+    </div>
+
+    <div class="dataset-details">
+
+        <div>
+            <small>Dataset Name</small>
+            <strong>E-commerce Sales Dataset</strong>
+        </div>
+
+        <div>
+            <small>Database</small>
+            <strong>Supabase PostgreSQL</strong>
+        </div>
+
+        <div>
+            <small>Table Name</small>
+            <strong>public.sales</strong>
+        </div>
+
+        <div>
+            <small>Data Format</small>
+            <strong>Structured CSV / SQL</strong>
+        </div>
+
+        <div>
+            <small>Technology</small>
+            <strong>Python, Pandas, Flask</strong>
+        </div>
+
+        <div>
+            <small>Records</small>
+            <strong>1,188 cleaned records</strong>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DATA TABLE -->
+<section class="panel table-panel">
+
+    <div class="panel-header">
+        <div>
+            <h3>Sales Records</h3>
+            <p>Browse the complete sales dataset</p>
+        </div>
+
+        <span class="table-count" id="dataRecordCount">
+            Loading records...
+        </span>
+    </div>
+
+
+    <!-- SEARCH AND FILTER -->
+    <div class="table-toolbar">
+
+        <div class="search-box">
+            <i data-lucide="search"></i>
+
+            <input
+                type="text"
+                id="dataSearch"
+                placeholder="Search order, customer, product or city..."
+            >
+        </div>
+
+        <select id="dataCategoryFilter" class="filter-select">
+            <option value="">All Categories</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Fashion">Fashion</option>
+            <option value="Home & Kitchen">Home & Kitchen</option>
+            <option value="Books & Stationery">Books & Stationery</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Beauty">Beauty</option>
+        </select>
+
+    </div>
+
+
+    <!-- TABLE -->
+    <div class="table-wrapper">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Order Date</th>
+                    <th>Customer ID</th>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Quantity</th>
+                    <th>Unit Price</th>
+                    <th>Total Amount</th>
+                    <th>Payment</th>
+                    <th>City</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="dataTable">
+
+                <tr>
+                    <td colspan="11">
+                        Loading database records...
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
+
+    </div>
+
+
+    <!-- PAGINATION -->
+    <div class="pagination">
+
+        <span id="dataPageInfo">Loading...</span>
+
+        <div>
+            <button id="dataPrevBtn">Previous</button>
+            <button id="dataNextBtn">Next</button>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DATA QUALITY -->
+<section class="insight-banner">
+
+    <div class="insight-icon">
+        <i data-lucide="shield-check"></i>
+    </div>
+
+    <div>
+        <h3>Data Quality & Reliability</h3>
+        <p>
+            This project uses a cleaned dataset with preprocessing
+            performed before loading the records into Supabase.
+            Data quality checks include missing values, duplicate
+            records and inconsistent values.
+        </p>
+    </div>
+
+</section>
+
+{% endblock %}

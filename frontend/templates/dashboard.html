@@ -1,0 +1,237 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Shoplytics{% endblock %}
+
+{% block page_heading %}Analytics Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- WELCOME BANNER -->
+<section class="dashboard-banner">
+    <div>
+        <span class="banner-tag">BUSINESS OVERVIEW</span>
+        <h2>Sales Performance at a Glance</h2>
+        <p>Monitor your business performance and discover valuable insights from your sales data.</p>
+    </div>
+
+    <div class="banner-art">
+        <i data-lucide="chart-no-axes-combined"></i>
+    </div>
+</section>
+
+
+<!-- KPI CARDS -->
+<section class="kpi-grid">
+
+    <div class="kpi-card">
+        <div class="kpi-top">
+            <span>Total Revenue</span>
+            <div class="kpi-icon blue">
+                <i data-lucide="wallet"></i>
+            </div>
+        </div>
+        <h2 id="totalRevenue">Loading...</h2>
+        <p class="kpi-caption">Overall sales revenue</p>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-top">
+            <span>Total Orders</span>
+            <div class="kpi-icon purple">
+                <i data-lucide="shopping-cart"></i>
+            </div>
+        </div>
+        <h2 id="totalOrders">Loading...</h2>
+        <p class="kpi-caption">Total recorded orders</p>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-top">
+            <span>Items Sold</span>
+            <div class="kpi-icon green">
+                <i data-lucide="package"></i>
+            </div>
+        </div>
+        <h2 id="totalItems">Loading...</h2>
+        <p class="kpi-caption">Total quantity purchased</p>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-top">
+            <span>Average Order Value</span>
+            <div class="kpi-icon orange">
+                <i data-lucide="receipt"></i>
+            </div>
+        </div>
+        <h2 id="averageOrder">Loading...</h2>
+        <p class="kpi-caption">Average revenue per order</p>
+    </div>
+
+</section>
+
+
+<!-- CHARTS ROW 1 -->
+<section class="charts-grid">
+
+    <div class="panel chart-panel large-panel">
+
+        <div class="panel-header">
+            <div>
+                <h3>Monthly Revenue</h3>
+                <p>Revenue generated over time</p>
+            </div>
+
+            <span class="panel-icon">
+                <i data-lucide="chart-line"></i>
+            </span>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="monthlyChart"></canvas>
+        </div>
+
+    </div>
+
+
+    <div class="panel chart-panel">
+
+        <div class="panel-header">
+            <div>
+                <h3>Category Performance</h3>
+                <p>Revenue by product category</p>
+            </div>
+
+            <span class="panel-icon">
+                <i data-lucide="chart-pie"></i>
+            </span>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="categoryChart"></canvas>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CHARTS ROW 2 -->
+<section class="charts-grid">
+
+    <div class="panel chart-panel">
+
+        <div class="panel-header">
+            <div>
+                <h3>Top Selling Products</h3>
+                <p>Products ranked by quantity sold</p>
+            </div>
+
+            <span class="panel-icon">
+                <i data-lucide="trending-up"></i>
+            </span>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="productChart"></canvas>
+        </div>
+
+    </div>
+
+
+    <div class="panel chart-panel">
+
+        <div class="panel-header">
+            <div>
+                <h3>Payment Analysis</h3>
+                <p>Revenue by payment method</p>
+            </div>
+
+            <span class="panel-icon">
+                <i data-lucide="credit-card"></i>
+            </span>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="paymentChart"></canvas>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TOP PRODUCTS TABLE -->
+<section class="panel table-panel">
+
+    <div class="panel-header">
+        <div>
+            <h3>Top Performing Products</h3>
+            <p>Best-selling products in your store</p>
+        </div>
+
+        <a href="/products" class="view-all-link">
+            View all products →
+        </a>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Quantity Sold</th>
+                </tr>
+            </thead>
+
+            <tbody id="productTable">
+                <tr>
+                    <td colspan="3">Loading products...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+
+<!-- RECENT SALES -->
+<section class="panel table-panel">
+
+    <div class="panel-header">
+        <div>
+            <h3>Recent Sales Records</h3>
+            <p>Latest available sales transactions</p>
+        </div>
+
+        <a href="/sales" class="view-all-link">
+            View all sales →
+        </a>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Date</th>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Quantity</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="salesTable">
+                <tr>
+                    <td colspan="7">Loading sales records...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+{% endblock %}

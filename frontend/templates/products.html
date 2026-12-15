@@ -1,0 +1,162 @@
+
+{% extends "base.html" %}
+
+{% block title %}Products | Shoplytics{% endblock %}
+
+{% block page_heading %}Product Analytics{% endblock %}
+
+{% block content %}
+
+<!-- PAGE INTRO -->
+<section class="page-intro">
+    <div>
+        <span class="section-tag">PRODUCT INTELLIGENCE</span>
+        <h2>Understand Your Product Performance</h2>
+        <p>Explore product demand, category performance and best-selling items.</p>
+    </div>
+
+    <div class="intro-icon">
+        <i data-lucide="package"></i>
+    </div>
+</section>
+
+
+<!-- PRODUCT SUMMARY -->
+<section class="kpi-grid">
+
+    <div class="kpi-card">
+        <div class="kpi-top">
+            <span>Products Tracked</span>
+            <div class="kpi-icon blue">
+                <i data-lucide="boxes"></i>
+            </div>
+        </div>
+        <h2 id="productCount">Loading...</h2>
+        <p class="kpi-caption">Unique products in dataset</p>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-top">
+            <span>Items Sold</span>
+            <div class="kpi-icon green">
+                <i data-lucide="package-check"></i>
+            </div>
+        </div>
+        <h2 id="productItems">Loading...</h2>
+        <p class="kpi-caption">Total quantity sold</p>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-top">
+            <span>Product Categories</span>
+            <div class="kpi-icon purple">
+                <i data-lucide="layers"></i>
+            </div>
+        </div>
+        <h2 id="categoryCount">Loading...</h2>
+        <p class="kpi-caption">Categories available</p>
+    </div>
+
+</section>
+
+
+<!-- PRODUCT CHARTS -->
+<section class="charts-grid">
+
+    <div class="panel chart-panel">
+        <div class="panel-header">
+            <div>
+                <h3>Top 10 Products</h3>
+                <p>Products ranked by units sold</p>
+            </div>
+            <span class="panel-icon">
+                <i data-lucide="trending-up"></i>
+            </span>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="productRankingChart"></canvas>
+        </div>
+    </div>
+
+
+    <div class="panel chart-panel">
+        <div class="panel-header">
+            <div>
+                <h3>Category Distribution</h3>
+                <p>Product sales across categories</p>
+            </div>
+            <span class="panel-icon">
+                <i data-lucide="chart-pie"></i>
+            </span>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="productCategoryChart"></canvas>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- PRODUCT TABLE -->
+<section class="panel table-panel">
+
+    <div class="panel-header">
+        <div>
+            <h3>Product Performance</h3>
+            <p>Detailed product sales information</p>
+        </div>
+
+        <span class="table-count" id="productTableCount">Loading...</span>
+    </div>
+
+    <div class="table-toolbar">
+        <div class="search-box">
+            <i data-lucide="search"></i>
+            <input
+                type="text"
+                id="productSearch"
+                placeholder="Search products..."
+            >
+        </div>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Product Name</th>
+                    <th>Product ID</th>
+                    <th>Category</th>
+                    <th>Quantity Sold</th>
+                </tr>
+            </thead>
+
+            <tbody id="allProductsTable">
+                <tr>
+                    <td colspan="5">Loading product data...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+
+<!-- PRODUCT INSIGHT -->
+<section class="insight-banner">
+    <div class="insight-icon">
+        <i data-lucide="lightbulb"></i>
+    </div>
+
+    <div>
+        <h3>Product Performance Insight</h3>
+        <p id="productInsight">
+            Product insights will appear here after loading your sales data.
+        </p>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,246 @@
+
+{% extends "base.html" %}
+
+{% block title %}Shoplytics | Home{% endblock %}
+
+{% block page_heading %}Welcome to Shoplytics{% endblock %}
+
+{% block content %}
+
+<section class="hero-section">
+
+    <div class="hero-content">
+        <span class="hero-tag">
+            <span class="status-dot"></span>
+            E-COMMERCE INTELLIGENCE PLATFORM
+        </span>
+
+        <h1>
+            Understand Your Sales.<br>
+            <span>Grow Your Business.</span>
+        </h1>
+
+        <p>
+            Transform your e-commerce data into meaningful insights.
+            Monitor revenue, discover top products, understand customers
+            and make smarter business decisions.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="/dashboard" class="primary-button">
+                Explore Dashboard
+                <i data-lucide="arrow-up-right"></i>
+            </a>
+
+            <a href="/insights" class="secondary-button">
+                View Insights
+            </a>
+        </div>
+
+        <div class="hero-trust">
+            <span><i data-lucide="database"></i> Supabase Database</span>
+            <span><i data-lucide="chart-no-axes-combined"></i> Live Analytics</span>
+            <span><i data-lucide="shield-check"></i> Data Driven</span>
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="visual-glow"></div>
+
+        <div class="preview-card">
+
+            <div class="preview-header">
+                <div>
+                    <small>REVENUE OVERVIEW</small>
+                    <h2>₹23.16L</h2>
+                </div>
+                <span class="preview-badge">Sales Data</span>
+            </div>
+
+            <div class="preview-chart">
+                <div class="chart-bars">
+                    <div style="height:35%"></div>
+                    <div style="height:55%"></div>
+                    <div style="height:42%"></div>
+                    <div style="height:70%"></div>
+                    <div style="height:60%"></div>
+                    <div style="height:85%"></div>
+                    <div style="height:65%"></div>
+                    <div style="height:95%"></div>
+                    <div style="height:75%"></div>
+                    <div style="height:100%"></div>
+                    <div style="height:82%"></div>
+                    <div style="height:90%"></div>
+                </div>
+            </div>
+
+            <div class="preview-footer">
+                <span>Monthly Sales Performance</span>
+                <i data-lucide="trending-up"></i>
+            </div>
+
+        </div>
+
+        <div class="floating-card floating-card-one">
+            <div class="floating-icon">
+                <i data-lucide="shopping-cart"></i>
+            </div>
+            <div>
+                <small>Total Orders</small>
+                <strong>1,188</strong>
+            </div>
+        </div>
+
+        <div class="floating-card floating-card-two">
+            <div class="floating-icon purple">
+                <i data-lucide="package"></i>
+            </div>
+            <div>
+                <small>Items Sold</small>
+                <strong>2,228</strong>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- STATISTICS -->
+
+<section class="home-stats">
+
+    <div class="home-stat-card">
+        <div class="stat-icon blue">
+            <i data-lucide="wallet"></i>
+        </div>
+        <div>
+            <small>Total Revenue</small>
+            <h2>₹23,16,907</h2>
+        </div>
+    </div>
+
+    <div class="home-stat-card">
+        <div class="stat-icon purple">
+            <i data-lucide="shopping-bag"></i>
+        </div>
+        <div>
+            <small>Total Orders</small>
+            <h2>1,188</h2>
+        </div>
+    </div>
+
+    <div class="home-stat-card">
+        <div class="stat-icon green">
+            <i data-lucide="package-check"></i>
+        </div>
+        <div>
+            <small>Items Sold</small>
+            <h2>2,228</h2>
+        </div>
+    </div>
+
+    <div class="home-stat-card">
+        <div class="stat-icon orange">
+            <i data-lucide="receipt"></i>
+        </div>
+        <div>
+            <small>Average Order Value</small>
+            <h2>₹1,950</h2>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+
+<section class="features-section">
+
+    <div class="section-heading">
+        <div>
+            <span class="section-tag">EXPLORE PLATFORM</span>
+            <h2>Everything You Need to Know</h2>
+            <p>Powerful tools to explore and understand your sales data.</p>
+        </div>
+    </div>
+
+    <div class="feature-grid">
+
+        <a href="/dashboard" class="feature-card">
+            <div class="feature-icon blue">
+                <i data-lucide="layout-dashboard"></i>
+            </div>
+            <h3>Analytics Dashboard</h3>
+            <p>Get a complete overview of your business performance.</p>
+            <span>Explore Dashboard →</span>
+        </a>
+
+        <a href="/products" class="feature-card">
+            <div class="feature-icon purple">
+                <i data-lucide="package"></i>
+            </div>
+            <h3>Product Performance</h3>
+            <p>Discover popular products and category performance.</p>
+            <span>Explore Products →</span>
+        </a>
+
+        <a href="/sales" class="feature-card">
+            <div class="feature-icon green">
+                <i data-lucide="chart-line"></i>
+            </div>
+            <h3>Sales Analytics</h3>
+            <p>Understand revenue trends and payment preferences.</p>
+            <span>Explore Sales →</span>
+        </a>
+
+        <a href="/customers" class="feature-card">
+            <div class="feature-icon orange">
+                <i data-lucide="users"></i>
+            </div>
+            <h3>Customer Insights</h3>
+            <p>Explore customer activity and purchasing behaviour.</p>
+            <span>Explore Customers →</span>
+        </a>
+
+        <a href="/insights" class="feature-card">
+            <div class="feature-icon pink">
+                <i data-lucide="lightbulb"></i>
+            </div>
+            <h3>Business Insights</h3>
+            <p>Find important patterns and opportunities in your data.</p>
+            <span>Explore Insights →</span>
+        </a>
+
+        <a href="/data" class="feature-card">
+            <div class="feature-icon cyan">
+                <i data-lucide="database"></i>
+            </div>
+            <h3>Data Explorer</h3>
+            <p>Search and explore the underlying sales records.</p>
+            <span>Explore Data →</span>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL CALL TO ACTION -->
+
+<section class="cta-section">
+
+    <div>
+        <span>READY TO EXPLORE?</span>
+        <h2>Your Business Data. Your Decisions.</h2>
+        <p>Start exploring your e-commerce sales performance.</p>
+    </div>
+
+    <a href="/dashboard" class="primary-button">
+        Open Dashboard
+        <i data-lucide="arrow-right"></i>
+    </a>
+
+</section>
+
+{% endblock %}

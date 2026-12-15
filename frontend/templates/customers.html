@@ -1,0 +1,174 @@
+
+{% extends "base.html" %}
+
+{% block title %}Customers | Shoplytics{% endblock %}
+
+{% block page_heading %}Customer Analytics{% endblock %}
+
+{% block content %}
+
+<!-- INTRODUCTION -->
+<section class="page-intro">
+    <div>
+        <span class="section-tag">CUSTOMER INTELLIGENCE</span>
+        <h2>Know Your Customers Better</h2>
+        <p>Understand customer purchasing behaviour, locations and contribution to sales.</p>
+    </div>
+
+    <div class="intro-icon">
+        <i data-lucide="users"></i>
+    </div>
+</section>
+
+
+<!-- CUSTOMER KPI CARDS -->
+<section class="kpi-grid">
+
+    <div class="kpi-card">
+        <div class="kpi-top">
+            <span>Total Customers</span>
+            <div class="kpi-icon blue">
+                <i data-lucide="users"></i>
+            </div>
+        </div>
+        <h2 id="totalCustomers">Loading...</h2>
+        <p class="kpi-caption">Unique customers recorded</p>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-top">
+            <span>Customer Revenue</span>
+            <div class="kpi-icon purple">
+                <i data-lucide="wallet"></i>
+            </div>
+        </div>
+        <h2 id="customerRevenue">Loading...</h2>
+        <p class="kpi-caption">Revenue from customer orders</p>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-top">
+            <span>Average Customer Spend</span>
+            <div class="kpi-icon green">
+                <i data-lucide="indian-rupee"></i>
+            </div>
+        </div>
+        <h2 id="customerAverage">Loading...</h2>
+        <p class="kpi-caption">Average spend per customer</p>
+    </div>
+
+</section>
+
+
+<!-- CUSTOMER CHARTS -->
+<section class="charts-grid">
+
+    <div class="panel chart-panel">
+
+        <div class="panel-header">
+            <div>
+                <h3>Revenue by City</h3>
+                <p>Customer sales contribution by location</p>
+            </div>
+
+            <span class="panel-icon">
+                <i data-lucide="map-pin"></i>
+            </span>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="customerCityChart"></canvas>
+        </div>
+
+    </div>
+
+
+    <div class="panel chart-panel">
+
+        <div class="panel-header">
+            <div>
+                <h3>Customer Purchase Distribution</h3>
+                <p>Customers grouped by number of orders</p>
+            </div>
+
+            <span class="panel-icon">
+                <i data-lucide="chart-pie"></i>
+            </span>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="customerPurchaseChart"></canvas>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CUSTOMER TABLE -->
+<section class="panel table-panel">
+
+    <div class="panel-header">
+        <div>
+            <h3>Customer Performance</h3>
+            <p>Customer-wise purchasing summary</p>
+        </div>
+
+        <span class="table-count" id="customerCount">Loading...</span>
+    </div>
+
+    <div class="table-toolbar">
+
+        <div class="search-box">
+            <i data-lucide="search"></i>
+            <input
+                type="text"
+                id="customerSearch"
+                placeholder="Search customer ID..."
+            >
+        </div>
+
+    </div>
+
+    <div class="table-wrapper">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Customer ID</th>
+                    <th>Total Orders</th>
+                    <th>Items Purchased</th>
+                    <th>Total Spending</th>
+                    <th>Average Order Value</th>
+                </tr>
+            </thead>
+
+            <tbody id="customerTable">
+                <tr>
+                    <td colspan="5">Loading customer data...</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- CUSTOMER INSIGHT -->
+<section class="insight-banner">
+
+    <div class="insight-icon">
+        <i data-lucide="users"></i>
+    </div>
+
+    <div>
+        <h3>Customer Behaviour Insight</h3>
+        <p id="customerInsight">
+            Customer insights will be generated using your sales records.
+        </p>
+    </div>
+
+</section>
+
+{% endblock %}

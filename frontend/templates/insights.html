@@ -1,0 +1,185 @@
+
+{% extends "base.html" %}
+
+{% block title %}Business Insights | Shoplytics{% endblock %}
+
+{% block page_heading %}Business Insights{% endblock %}
+
+{% block content %}
+
+<!-- INTRO -->
+<section class="page-intro">
+    <div>
+        <span class="section-tag">BUSINESS INTELLIGENCE</span>
+        <h2>Turn Data Into Decisions</h2>
+        <p>Discover meaningful patterns and opportunities hidden in your sales data.</p>
+    </div>
+
+    <div class="intro-icon">
+        <i data-lucide="lightbulb"></i>
+    </div>
+</section>
+
+
+<!-- INSIGHT SUMMARY -->
+<section class="kpi-grid">
+
+    <div class="kpi-card">
+        <div class="kpi-top">
+            <span>Total Revenue</span>
+            <div class="kpi-icon blue">
+                <i data-lucide="wallet"></i>
+            </div>
+        </div>
+        <h2 id="insightRevenue">Loading...</h2>
+        <p class="kpi-caption">Overall sales revenue</p>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-top">
+            <span>Best Category</span>
+            <div class="kpi-icon purple">
+                <i data-lucide="award"></i>
+            </div>
+        </div>
+        <h2 id="bestCategory">Loading...</h2>
+        <p class="kpi-caption">Highest revenue category</p>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-top">
+            <span>Top Product</span>
+            <div class="kpi-icon green">
+                <i data-lucide="package-check"></i>
+            </div>
+        </div>
+        <h2 id="bestProduct">Loading...</h2>
+        <p class="kpi-caption">Highest quantity sold</p>
+    </div>
+
+</section>
+
+
+<!-- KEY FINDINGS -->
+<section class="panel insights-panel">
+
+    <div class="panel-header">
+        <div>
+            <h3>Key Business Findings</h3>
+            <p>Important findings calculated from your sales records</p>
+        </div>
+
+        <span class="panel-icon">
+            <i data-lucide="brain-circuit"></i>
+        </span>
+    </div>
+
+    <div class="insight-grid">
+
+        <div class="finding-card">
+            <div class="finding-icon blue">
+                <i data-lucide="trending-up"></i>
+            </div>
+            <div>
+                <span>REVENUE PERFORMANCE</span>
+                <h3>Revenue Overview</h3>
+                <p id="revenueFinding">Loading revenue analysis...</p>
+            </div>
+        </div>
+
+        <div class="finding-card">
+            <div class="finding-icon purple">
+                <i data-lucide="shopping-bag"></i>
+            </div>
+            <div>
+                <span>PRODUCT PERFORMANCE</span>
+                <h3>Product Demand</h3>
+                <p id="productFinding">Loading product analysis...</p>
+            </div>
+        </div>
+
+        <div class="finding-card">
+            <div class="finding-icon green">
+                <i data-lucide="layers"></i>
+            </div>
+            <div>
+                <span>CATEGORY PERFORMANCE</span>
+                <h3>Category Analysis</h3>
+                <p id="categoryFinding">Loading category analysis...</p>
+            </div>
+        </div>
+
+        <div class="finding-card">
+            <div class="finding-icon orange">
+                <i data-lucide="credit-card"></i>
+            </div>
+            <div>
+                <span>PAYMENT BEHAVIOUR</span>
+                <h3>Payment Preferences</h3>
+                <p id="paymentFinding">Loading payment analysis...</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- INSIGHT CHARTS -->
+<section class="charts-grid">
+
+    <div class="panel chart-panel">
+        <div class="panel-header">
+            <div>
+                <h3>Revenue by Category</h3>
+                <p>Identify high-performing categories</p>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="insightCategoryChart"></canvas>
+        </div>
+    </div>
+
+    <div class="panel chart-panel">
+        <div class="panel-header">
+            <div>
+                <h3>Monthly Revenue Pattern</h3>
+                <p>Understand monthly sales performance</p>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="insightMonthlyChart"></canvas>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- RECOMMENDATIONS -->
+<section class="panel recommendations-panel">
+
+    <div class="panel-header">
+        <div>
+            <h3>Business Recommendations</h3>
+            <p>Potential actions based on observed sales patterns</p>
+        </div>
+
+        <span class="panel-icon">
+            <i data-lucide="target"></i>
+        </span>
+    </div>
+
+    <div id="recommendationsList" class="recommendations-list">
+
+        <div class="recommendation-item">
+            <i data-lucide="loader-circle"></i>
+            <p>Analysing your sales data to generate recommendations...</p>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

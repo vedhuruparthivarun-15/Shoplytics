@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Shoplytics{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">
+                <i data-lucide="shopping-bag"></i>
+            </div>
+            <span>Shoplytics</span>
+        </div>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+
+            <a href="/" class="nav-link">
+                <i data-lucide="house"></i>
+                <span>Home</span>
+            </a>
+
+            <a href="/dashboard" class="nav-link">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="/products" class="nav-link">
+                <i data-lucide="package"></i>
+                <span>Products</span>
+            </a>
+
+            <a href="/sales" class="nav-link">
+                <i data-lucide="shopping-cart"></i>
+                <span>Sales</span>
+            </a>
+
+            <a href="/customers" class="nav-link">
+                <i data-lucide="users"></i>
+                <span>Customers</span>
+            </a>
+
+            <a href="/insights" class="nav-link">
+                <i data-lucide="lightbulb"></i>
+                <span>Insights</span>
+            </a>
+
+            <a href="/data" class="nav-link">
+                <i data-lucide="database"></i>
+                <span>Data Explorer</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="database-status">
+                <span class="status-dot"></span>
+                <div>
+                    <strong>Database Connected</strong>
+                    <small>Supabase PostgreSQL</small>
+                </div>
+            </div>
+
+            <div class="sidebar-user">
+                <div class="user-avatar">SA</div>
+                <div class="user-details">
+                    <strong>Shoplytics Admin</strong>
+                    <small>Analytics Workspace</small>
+                </div>
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="page-heading">
+                <h1>{% block page_heading %}Welcome{% endblock %}</h1>
+                <p>Explore your e-commerce business performance.</p>
+            </div>
+
+            <div class="topbar-actions">
+
+                <div class="live-status">
+                    <span class="status-dot"></span>
+                    Live Analytics
+                </div>
+
+                <button class="icon-button" id="refreshBtn"
+                        title="Refresh Data">
+                    <i data-lucide="refresh-cw"></i>
+                </button>
+
+                <div class="topbar-avatar">SA</div>
+
+            </div>
+
+        </header>
+
+        <section class="page-content">
+            {% block content %}{% endblock %}
+        </section>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+<script>
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+</script>
+
+</body>
+</html>

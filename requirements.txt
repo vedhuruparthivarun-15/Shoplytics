@@ -1,0 +1,9 @@
+Flask
+flask-cors
+pandas
+numpy
+matplotlib
+seaborn
+supabase
+python-dotenv
+gunicorn
